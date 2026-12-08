@@ -1,0 +1,415 @@
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const Sou9ScanApp());
+}
+
+class AppColors {
+  static const background = Color(0xFF08111F);
+  static const surface = Color(0xFF111E30);
+  static const card = Color(0xFF17263A);
+  static const green = Color(0xFF35D69A);
+  static const muted = Color(0xFF91A2B8);
+  static const white = Color(0xFFF4F8FC);
+}
+
+class Sou9ScanApp extends StatelessWidget {
+  const Sou9ScanApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'SOU9SCAN',
+      theme: ThemeData(
+        brightness: Brightness.dark,
+        scaffoldBackgroundColor: AppColors.background,
+        fontFamily: 'Roboto',
+        colorScheme: const ColorScheme.dark(
+          primary: AppColors.green,
+          surface: AppColors.surface,
+        ),
+      ),
+      home: const HomeScreen(),
+    );
+  }
+}
+
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int selectedIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 25),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _header(),
+                const SizedBox(height: 30),
+                _welcome(),
+                const SizedBox(height: 22),
+                _searchBar(),
+                const SizedBox(height: 24),
+                _scannerCard(),
+                const SizedBox(height: 30),
+                _sectionTitle('تصفح الفئات', 'جميع الفئات'),
+                const SizedBox(height: 16),
+                _categories(),
+                const SizedBox(height: 30),
+                _sectionTitle('منتجات مميزة', 'عرض الكل'),
+                const SizedBox(height: 16),
+                _products(),
+              ],
+            ),
+          ),
+        ),
+        bottomNavigationBar: _bottomNav(),
+      ),
+    );
+  }
+
+  Widget _header() {
+    return Row(
+      children: [
+        Container(
+          width: 46,
+          height: 46,
+          decoration: BoxDecoration(
+            color: AppColors.green.withValues(alpha: 0.13),
+            borderRadius: BorderRadius.circular(15),
+          ),
+          child: const Icon(
+            Icons.qr_code_scanner_rounded,
+            color: AppColors.green,
+            size: 27,
+          ),
+        ),
+        const SizedBox(width: 11),
+        const Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'SOU9SCAN',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w900,
+                letterSpacing: 1.3,
+              ),
+            ),
+            Text(
+              'SMART SHOPPING',
+              style: TextStyle(
+                color: AppColors.muted,
+                fontSize: 9,
+                letterSpacing: 2,
+              ),
+            ),
+          ],
+        ),
+        const Spacer(),
+        Container(
+          width: 43,
+          height: 43,
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: const Icon(
+            Icons.notifications_none_rounded,
+            color: AppColors.white,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _welcome() {
+    return const Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'تسوق بذكاء.',
+          style: TextStyle(
+            fontSize: 29,
+            fontWeight: FontWeight.w900,
+          ),
+        ),
+        SizedBox(height: 7),
+        Text(
+          'قارن الأثمنة واكتشف أفضل العروض.',
+          style: TextStyle(
+            color: AppColors.muted,
+            fontSize: 14,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _searchBar() {
+    return Container(
+      height: 55,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(17),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.06)),
+      ),
+      child: const Row(
+        children: [
+          Icon(Icons.search_rounded, color: AppColors.muted),
+          SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              'ابحث عن منتج أو علامة تجارية...',
+              style: TextStyle(color: AppColors.muted, fontSize: 12),
+            ),
+          ),
+          Icon(Icons.tune_rounded, color: AppColors.green),
+        ],
+      ),
+    );
+  }
+
+  Widget _scannerCard() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xFF174D46), Color(0xFF12332F), Color(0xFF17263A)],
+          begin: Alignment.topRight,
+          end: Alignment.bottomLeft,
+        ),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(
+          color: AppColors.green.withValues(alpha: 0.25),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Row(
+            children: [
+              Icon(Icons.auto_awesome, color: AppColors.green, size: 19),
+              SizedBox(width: 8),
+              Text(
+                'SMART SCANNER',
+                style: TextStyle(
+                  color: AppColors.green,
+                  fontSize: 11,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1.5,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          const Text(
+            'اكتشف ثمن منتجك\nفي ثوانٍ معدودة.',
+            style: TextStyle(
+              fontSize: 23,
+              height: 1.5,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          const SizedBox(height: 10),
+          const Text(
+            'امسح الباركود وقارن الأسعار بسهولة.',
+            style: TextStyle(color: Color(0xFFB7D7D0), fontSize: 12),
+          ),
+          const SizedBox(height: 23),
+          SizedBox(
+            height: 49,
+            child: ElevatedButton.icon(
+              onPressed: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('سنقوم بتفعيل الكاميرا في المرحلة القادمة'),
+                  ),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.green,
+                foregroundColor: AppColors.background,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(13),
+                ),
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+              ),
+              icon: const Icon(Icons.qr_code_scanner_rounded),
+              label: const Text(
+                'ابدأ المسح',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _sectionTitle(String title, String action) {
+    return Row(
+      children: [
+        Text(
+          title,
+          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+        ),
+        const Spacer(),
+        Text(
+          action,
+          style: const TextStyle(
+            color: AppColors.green,
+            fontSize: 11,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _categories() {
+    final categories = [
+      ('إلكترونيات', Icons.devices_rounded),
+      ('مواد غذائية', Icons.shopping_basket_rounded),
+      ('العناية', Icons.spa_rounded),
+      ('المنزل', Icons.chair_rounded),
+    ];
+
+    return SizedBox(
+      height: 100,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: categories.length,
+        separatorBuilder: (_, _) => const SizedBox(width: 12),
+        itemBuilder: (context, index) {
+          return Container(
+            width: 85,
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              borderRadius: BorderRadius.circular(17),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  categories[index].$2,
+                  color: AppColors.green,
+                  size: 25,
+                ),
+                const SizedBox(height: 9),
+                Text(
+                  categories[index].$1,
+                  style: const TextStyle(fontSize: 10),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _products() {
+    return Container(
+      padding: const EdgeInsets.all(17),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(19),
+      ),
+      child: const Row(
+        children: [
+          Icon(
+            Icons.shopping_bag_outlined,
+            color: AppColors.green,
+            size: 30,
+          ),
+          SizedBox(width: 13),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'قريباً: اكتشف المنتجات',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                SizedBox(height: 5),
+                Text(
+                  'سيتم عرض المنتجات وأسعار المتاجر هنا.',
+                  style: TextStyle(
+                    color: AppColors.muted,
+                    fontSize: 11,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Icon(Icons.arrow_back_ios_rounded,
+              color: AppColors.muted, size: 15),
+        ],
+      ),
+    );
+  }
+
+  Widget _bottomNav() {
+    final items = [
+      (Icons.home_rounded, 'الرئيسية'),
+      (Icons.search_rounded, 'اكتشف'),
+      (Icons.qr_code_scanner_rounded, 'Scan'),
+      (Icons.favorite_border_rounded, 'المفضلة'),
+      (Icons.person_outline_rounded, 'حسابي'),
+    ];
+
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        border: Border(
+          top: BorderSide(color: Colors.white.withValues(alpha: 0.06)),
+        ),
+      ),
+      padding: const EdgeInsets.only(top: 12, bottom: 9),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: List.generate(items.length, (index) {
+          final active = selectedIndex == index;
+
+          return GestureDetector(
+            onTap: () => setState(() => selectedIndex = index),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  items[index].$1,
+                  color: active ? AppColors.green : AppColors.muted,
+                  size: 23,
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  items[index].$2,
+                  style: TextStyle(
+                    color: active ? AppColors.green : AppColors.muted,
+                    fontSize: 9,
+                  ),
+                ),
+              ],
+            ),
+          );
+        }),
+      ),
+    );
+  }
+}
